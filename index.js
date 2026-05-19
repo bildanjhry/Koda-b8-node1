@@ -1,6 +1,7 @@
 const fs = require("node:fs")
+const mkdir = require('node:fs/promises');
 
-
+const filePath = 'C:\\Users\\HP\\Music\\'
 const musicList = [
     {
         id:1,
@@ -78,17 +79,47 @@ const musicList = [
         song:"Bone Breaker"
     }
 ]
+const artist = [
+    "Avenged Sevenfold",
+    "Linkin Park",
+    "Of mice & men"
+]
 
-let files = musicList.map((item) => {
-    return `${item.artist} - ${item.song}`
-})
+async function makeDir(artist){
+    try{
+        await artist.forEach((item) => {
+           fs.mkdir(filePath+item, { recursive: true}, function(err) {
+                if(err){
+                    const error = new Error('Gagal buat directory.'+err)
+                    throw error
+                }
+            })
+        })
+        return true;
+    }catch(err){
+        console.log(err)
+        return false;
+    }
+}
 
-files.forEach((item) => {
-    fs.writeFile(`${item}.mp3`, "utf-8", function(err){
-        if(!err){
-            console.log('Berhasil buat file')
-        } else{
-            console.log('Error :' + err)
+async function writingFiles(artist, makeDir){
+    const dirAvail = await makeDir(artist)
+
+    if(dirAvail){
+        try{
+            musicList.forEach((item) => {
+                fs.writeFile(`${filePath}\\${item.artist}\\${item.artist} - ${item.song}.mp3`, `${item}`, function(err){
+                    if(err){
+                        const error = new Error('Gagal buat file.' +err)
+                        throw error
+                    } 
+                })
+            })
+        } catch(err) {
+            console.log(err)
         }
-    })
-})
+    }
+
+}
+
+writingFiles(artist, makeDir)
