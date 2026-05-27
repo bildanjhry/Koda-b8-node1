@@ -1,0 +1,32 @@
+{
+  "name": "koda-b8-node1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "start": "node index.js",
+    "dev": "node index.js",
+    "lint": "eslint index.js test/main.test.js ",
+    "lint:fix": "eslint index.js test/main.test.js  --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bildanjhry/Koda-b8-node1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bildanjhry/Koda-b8-node1/issues"
+  },
+  "homepage": "https://github.com/bildanjhry/Koda-b8-node1#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.1",
+    "eslint": "^10.4.0",
+    "globals": "^17.6.0"
+  }
+}
